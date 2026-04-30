@@ -6,7 +6,30 @@ import { v } from "convex/values";
 // app will continue to work.
 // The schema provides more precise TypeScript types.
 export default defineSchema({
-  numbers: defineTable({
-    value: v.number(),
-  }),
+  receipts: defineTable({
+    userId: v.string(),
+    fileName: v.string(),
+    fileDisplayName: v.string(),
+    fileId: v.id("_storage"),
+    uploadedAt: v.number(),
+    size: v.number(),
+    mimeType: v.string(),
+    status: v.string(), // 'pending', 'processed', 'error
+
+    merchantName: v.optional(v.string()),
+    merchantAddress: v.optional(v.string()),
+    merchantContacts: v.optional(v.string()),
+    transactionDate: v.optional(v.string()),
+    transactionAmount: v.optional(v.number()),
+    currency: v.optional(v.string()),
+    receiptSummary: v.optional(v.string()),
+    items: v.array(
+      v.object({
+        name: v.string(),
+        quantity: v.number(),
+        unitPrice: v.number(),
+        totalPrice: v.number(),
+      })
+    ),
+  }).index("by_userId", ["userId"]),
 });
